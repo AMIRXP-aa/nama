@@ -1,0 +1,968 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f2f5fc">
+<title>نِما | شبکه اجتماعی</title>
+
+<style>
+:root{
+ --blue:#2863e9;
+ --purple:#7657d5;
+ --bg:#f2f5fc;
+ --text:#202b42;
+ --muted:#8792a8;
+ --border:#e7ebf4;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:linear-gradient(145deg,#f1f5ff,#f8f6ff);
+ color:var(--text);
+ font-family:Tahoma,Arial,sans-serif;
+}
+button,input,textarea,select{font-family:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+
+header{
+ height:68px;
+ background:rgba(255,255,255,.97);
+ backdrop-filter:blur(15px);
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:0 17px;
+ position:sticky;
+ top:0;
+ z-index:5;
+ border-bottom:1px solid var(--border);
+}
+.logo{
+ font-size:28px;
+ font-weight:bold;
+ color:var(--blue);
+}
+.top{display:flex;gap:14px}
+.icon{
+ border:0;
+ background:#f1f4fc;
+ color:#445574;
+ width:39px;
+ height:39px;
+ border-radius:12px;
+ font-size:20px;
+}
+main{
+ max-width:680px;
+ margin:auto;
+ padding:15px 12px 105px;
+}
+.card{
+ background:white;
+ border:1px solid #e9edfa;
+ border-radius:21px;
+ padding:17px;
+ margin-bottom:15px;
+ box-shadow:0 7px 25px rgba(48,75,140,.07);
+}
+.filters{
+ display:flex;
+ gap:9px;
+ overflow-x:auto;
+ padding:13px;
+ background:#e9efff;
+ scrollbar-width:none;
+}
+.filters button{
+ border:1px solid #e1e7f5;
+ background:white;
+ border-radius:30px;
+ padding:11px 18px;
+ white-space:nowrap;
+ color:#46536d;
+}
+.filters button.active{
+ background:linear-gradient(110deg,var(--blue),var(--purple));
+ border:0;
+ color:white;
+}
+.row{
+ display:flex;
+ align-items:center;
+ gap:11px;
+}
+.avatar{
+ width:45px;
+ height:45px;
+ border-radius:50%;
+ background:linear-gradient(135deg,#dce8ff,#eee4ff);
+ display:grid;
+ place-items:center;
+ color:#465fc9;
+ font-weight:bold;
+ flex-shrink:0;
+}
+.name{font-weight:bold;font-size:14px}
+.small{font-size:12px;color:var(--muted);margin-top:5px}
+.more{
+ margin-right:auto;
+ border:0;
+ background:none;
+ font-size:22px;
+ color:#8994a8;
+}
+.verified{
+ display:inline-grid;
+ place-items:center;
+ background:#2878e8;
+ color:white;
+ border-radius:50%;
+ width:18px;
+ height:18px;
+ font-size:12px;
+ margin-right:4px;
+}
+.caption{
+ font-size:14px;
+ line-height:2;
+ margin:18px 0;
+ overflow-wrap:anywhere;
+}
+.codebox{
+ background:#111a2e;
+ border:1px solid #263858;
+ border-radius:19px;
+ overflow:hidden;
+ color:#e5eaf4;
+ direction:ltr;
+}
+.codehead{
+ background:#1b2b49;
+ padding:13px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
+.lang{color:#86adff;font-weight:bold}
+.copy{
+ background:#3655a0;
+ color:white;
+ border:0;
+ padding:9px 13px;
+ border-radius:9px;
+}
+.codebody{
+ padding:18px 13px;
+ overflow-x:auto;
+}
+pre{
+ margin:0;
+ white-space:pre;
+ font:14px/2 monospace;
+}
+.fullcode{
+ display:block;
+ text-align:center;
+ padding:13px;
+ color:#86adff;
+ background:#17243c;
+ border:0;
+ width:100%;
+}
+.actions{
+ display:flex;
+ border-top:1px solid #edf0f5;
+ margin-top:14px;
+ padding-top:10px;
+ justify-content:space-around;
+}
+.actions button{
+ background:none;
+ border:0;
+ color:#71809a;
+ padding:8px;
+ font-size:13px;
+}
+.actions button.liked{color:#e64b83}
+.primary{
+ border:0;
+ background:linear-gradient(110deg,var(--blue),var(--purple));
+ color:white;
+ padding:13px;
+ border-radius:13px;
+ font-weight:bold;
+ box-shadow:0 5px 13px #2863e933;
+ transition:.2s;
+}
+.primary:active{transform:scale(.97)}
+.full{width:100%;margin-top:12px}
+textarea,input,select{
+ width:100%;
+ border:1px solid #e1e6f2;
+ background:#fbfcff;
+ border-radius:13px;
+ padding:13px;
+ margin-top:10px;
+ outline:none;
+ color:var(--text);
+}
+textarea{
+ min-height:120px;
+ resize:vertical;
+ line-height:1.9;
+}
+textarea:focus,input:focus,select:focus{
+ border-color:#6489ed;
+ box-shadow:0 0 0 3px #2863e918;
+}
+#codeInput{
+ direction:ltr;
+ text-align:left;
+ background:#111a2e;
+ color:#e5eaf4;
+ font:14px/1.8 monospace;
+ min-height:190px;
+}
+.mode{display:flex;gap:9px;margin:14px 0}
+.mode button{
+ flex:1;
+ padding:13px;
+ border:1px solid var(--border);
+ border-radius:12px;
+ background:white;
+ color:#52617c;
+}
+.mode button.active{
+ background:#e9efff;
+ color:var(--blue);
+ border-color:#a9bdf5;
+}
+.comment{
+ background:#f2f5fc;
+ padding:11px;
+ border-radius:12px;
+ margin-top:9px;
+ font-size:13px;
+ line-height:1.8;
+}
+.empty{
+ text-align:center;
+ padding:45px 15px;
+ color:#929db0;
+ font-size:14px;
+ line-height:2;
+}
+nav{
+ position:fixed;
+ bottom:0;
+ left:0;
+ right:0;
+ background:rgba(255,255,255,.97);
+ backdrop-filter:blur(15px);
+ display:flex;
+ justify-content:space-around;
+ padding:12px 3px calc(12px + env(safe-area-inset-bottom));
+ border-radius:23px 23px 0 0;
+ box-shadow:0 -4px 20px #0000000c;
+ z-index:10;
+ border-top:1px solid var(--border);
+}
+nav button{
+ background:none;
+ border:0;
+ color:#8993a5;
+ font-size:12px;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ gap:5px;
+}
+nav button span{font-size:22px}
+nav button.active{color:var(--blue);font-weight:bold}
+
+.login-screen{
+ position:fixed;
+ inset:0;
+ z-index:100;
+ background:linear-gradient(145deg,#edf2ff,#f5edff);
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:20px;
+}
+.login-box{
+ background:white;
+ border:1px solid #e9edfa;
+ border-radius:25px;
+ padding:25px;
+ width:100%;
+ max-width:390px;
+ box-shadow:0 15px 45px #304b8c17;
+}
+.login-logo{
+ font-size:40px;
+ font-weight:bold;
+ color:var(--blue);
+ text-align:center;
+ margin:15px;
+}
+.login-tab{display:flex;gap:8px;margin:20px 0}
+.login-tab button{
+ flex:1;
+ background:#f1f3f8;
+ border:0;
+ padding:12px;
+ border-radius:11px;
+ color:#64718a;
+}
+.login-tab button.active{
+ background:linear-gradient(110deg,var(--blue),var(--purple));
+ color:white;
+}
+.login-box input{margin-bottom:10px}
+.login-note{
+ font-size:11px;
+ color:#929bad;
+ text-align:center;
+ line-height:2;
+ margin-top:18px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+
+<div class="login-screen" id="loginScreen">
+ <div class="login-box">
+  <div class="login-logo">نِما</div>
+
+  <h3 style="text-align:center">به نِما خوش آمدی</h3>
+
+  <p style="text-align:center;color:#8993a5;font-size:13px">
+   شبکه اجتماعی برنامه‌نویسان
+  </p>
+
+  <div class="login-tab">
+   <button id="loginTab" class="active"
+   onclick="setAuthMode('login')">ورود</button>
+
+   <button id="registerTab"
+   onclick="setAuthMode('register')">ثبت‌نام</button>
+  </div>
+
+  <input id="authName" placeholder="نام کاربری">
+
+  <input id="authPass" type="password"
+  placeholder="رمز عبور">
+
+  <button class="primary full" id="authButton"
+  onclick="authenticate()">ورود به نِما</button>
+
+  <div class="login-note">
+   برای استفاده از نِما حساب کاربری بسازید.
+  </div>
+ </div>
+</div>
+
+<!-- HEADER -->
+
+<header>
+ <div class="top">
+  <button class="icon" onclick="page('profile')">●</button>
+  <button class="icon" onclick="page('search')">⌕</button>
+  <button class="icon" onclick="page('saved')">◇</button>
+ </div>
+ <div class="logo">نِما</div>
+</header>
+
+<!-- FILTERS -->
+
+<div class="filters" id="filters">
+ <button class="active" onclick="filter('همه',this)">همه</button>
+ <button onclick="filter('متن',this)">متن</button>
+ <button onclick="filter('Python',this)">Python</button>
+ <button onclick="filter('HTML',this)">HTML</button>
+ <button onclick="filter('CSS',this)">CSS</button>
+ <button onclick="filter('JavaScript',this)">JavaScript</button>
+ <button onclick="filter('GDScript',this)">GDScript</button>
+ <button onclick="filter('C++',this)">C++</button>
+</div>
+
+<main>
+
+<!-- HOME -->
+
+<section id="home">
+ <div id="feed"></div>
+</section>
+
+<!-- CREATE POST -->
+
+<section id="create" class="hidden">
+ <div class="card">
+  <h3>ایجاد انتشار جدید</h3>
+
+  <div class="mode">
+   <button id="textMode" class="active"
+   onclick="setMode('text')">پست متنی</button>
+
+   <button id="codeMode"
+   onclick="setMode('code')">پست کدنویسی</button>
+  </div>
+
+  <input id="caption" placeholder="عنوان یا توضیحات پست...">
+
+  <div id="textArea">
+   <textarea id="textInput"
+   placeholder="متن خود را بنویس..."></textarea>
+  </div>
+
+  <div id="codeArea" class="hidden">
+   <select id="language">
+    <option>Python</option>
+    <option>HTML</option>
+    <option>CSS</option>
+    <option>JavaScript</option>
+    <option>GDScript</option>
+    <option>C++</option>
+    <option>PHP</option>
+    <option>Java</option>
+    <option>SQL</option>
+   </select>
+
+   <textarea id="codeInput"
+   placeholder="// کد خود را اینجا بنویس..."></textarea>
+  </div>
+
+  <button class="primary full" onclick="publish()">
+   انتشار پست
+  </button>
+ </div>
+</section>
+
+<!-- SEARCH -->
+
+<section id="search" class="hidden">
+ <div class="card">
+  <h3>جست‌وجو در نِما</h3>
+  <input id="query" placeholder="جست‌وجوی متن یا کد..."
+  oninput="search()">
+ </div>
+ <div id="results"></div>
+</section>
+
+<!-- PROFILE -->
+
+<section id="profile" class="hidden">
+ <div class="card" style="text-align:center">
+  <div class="avatar" style="margin:auto;width:80px;height:80px;font-size:25px"
+  id="avatar">ن</div>
+
+  <h3 id="username"></h3>
+  <p id="count" class="small"></p>
+
+  <button class="primary" onclick="editName()">
+   ویرایش نام
+  </button>
+
+  <button onclick="logout()"
+  style="border:0;background:#fff0f0;color:#d33;padding:12px;border-radius:10px;margin-right:5px">
+   خروج از حساب
+  </button>
+ </div>
+
+ <div id="myPosts"></div>
+</section>
+
+<!-- SAVED -->
+
+<section id="saved" class="hidden">
+ <div class="card">
+  <h3>پست‌های ذخیره‌شده</h3>
+ </div>
+ <div id="savedPosts"></div>
+</section>
+
+</main>
+
+<!-- NAVIGATION -->
+
+<nav>
+ <button onclick="page('profile',this)">
+  <span>♙</span>پروفایل
+ </button>
+
+ <button onclick="page('search',this)">
+  <span>⌕</span>جست‌وجو
+ </button>
+
+ <button onclick="page('create',this)">
+  <span>＋</span>انتشار
+ </button>
+
+ <button class="active" onclick="page('home',this)">
+  <span>⌂</span>خانه
+ </button>
+</nav>
+
+<script>
+const KEY='nema_posts_final';
+const USERS='nema_users_final';
+const UK='nema_user_final';
+const SK='nema_saved_final';
+
+const OFFICIAL_NAME='صفحه رسمی نِما';
+const OFFICIAL_PASSWORD='AMIRABBAS';
+
+let user=localStorage.getItem(UK)||'';
+let mode='text';
+let authMode='login';
+let currentFilter='همه';
+
+let saved=JSON.parse(localStorage.getItem(SK)||'[]');
+let users=JSON.parse(localStorage.getItem(USERS)||'{}');
+
+let posts=JSON.parse(localStorage.getItem(KEY)||'[]');
+
+function save(){
+ localStorage.setItem(KEY,JSON.stringify(posts));
+ localStorage.setItem(USERS,JSON.stringify(users));
+ localStorage.setItem(UK,user);
+ localStorage.setItem(SK,JSON.stringify(saved));
+}
+
+function safe(s){
+ return String(s??'').replace(/[&<>"']/g,c=>({
+ '&':'&amp;',
+ '<':'&lt;',
+ '>':'&gt;',
+ '"':'&quot;',
+ "'":'&#39;'
+ }[c]));
+}
+
+function verifiedMark(name){
+ return name===OFFICIAL_NAME
+ ?'<span class="verified">✓</span>':'';
+}
+
+/* AUTH */
+
+function setAuthMode(m){
+ authMode=m;
+
+ document.getElementById('loginTab').classList.toggle('active',m==='login');
+ document.getElementById('registerTab').classList.toggle('active',m==='register');
+
+ document.getElementById('authButton').textContent=
+ m==='login'?'ورود به نِما':'ساخت حساب';
+}
+
+function authenticate(){
+ let n=document.getElementById('authName').value.trim();
+ let p=document.getElementById('authPass').value;
+
+ if(!n||!p)return alert('نام و رمز عبور را وارد کن');
+
+ if(n===OFFICIAL_NAME||p===OFFICIAL_PASSWORD){
+  if(n!==OFFICIAL_NAME||p!==OFFICIAL_PASSWORD){
+   return alert('اطلاعات حساب رسمی درست نیست.');
+  }
+
+  user=OFFICIAL_NAME;
+
+ }else{
+
+  if(n.length<3||p.length<4){
+   return alert('نام باید حداقل ۳ و رمز حداقل ۴ حرف باشد.');
+  }
+
+  if(authMode==='register'){
+   if(users[n])return alert('این نام قبلاً ثبت شده است.');
+   users[n]=p;
+  }else{
+   if(users[n]!==p)return alert('نام کاربری یا رمز اشتباه است.');
+  }
+
+  user=n;
+ }
+
+ save();
+
+ document.getElementById('loginScreen').classList.add('hidden');
+
+ render();
+ profile();
+ page('home');
+}
+
+function logout(){
+ if(!confirm('از حساب خارج می‌شوی؟'))return;
+
+ user='';
+ localStorage.removeItem(UK);
+
+ document.getElementById('loginScreen').classList.remove('hidden');
+ document.getElementById('authName').value='';
+ document.getElementById('authPass').value='';
+
+ setAuthMode('login');
+}
+
+/* NAVIGATION */
+
+function page(id,btn){
+ if(!user)return;
+
+ document.querySelectorAll('main section').forEach(x=>
+  x.classList.add('hidden')
+ );
+
+ document.getElementById(id).classList.remove('hidden');
+
+ if(btn){
+  document.querySelectorAll('nav button').forEach(x=>
+   x.classList.remove('active')
+  );
+  btn.classList.add('active');
+ }
+
+ document.getElementById('filters').style.display=
+ id==='home'?'flex':'none';
+
+ if(id==='home')render();
+ if(id==='profile')profile();
+ if(id==='saved')showSaved();
+}
+
+/* CREATE */
+
+function setMode(m){
+ mode=m;
+
+ document.getElementById('textMode').classList.toggle('active',m==='text');
+ document.getElementById('codeMode').classList.toggle('active',m==='code');
+
+ document.getElementById('textArea').classList.toggle('hidden',m!=='text');
+ document.getElementById('codeArea').classList.toggle('hidden',m!=='code');
+}
+
+function publish(){
+ if(!user)return;
+
+ let caption=document.getElementById('caption').value.trim();
+ let text=document.getElementById('textInput').value;
+ let code=document.getElementById('codeInput').value;
+
+ if(mode==='text'&&!text.trim())return alert('متن را بنویس');
+ if(mode==='code'&&!code.trim())return alert('کد را بنویس');
+
+ posts.push({
+  id:Date.now(),
+  user:user,
+  type:mode,
+  lang:mode==='code'?document.getElementById('language').value:'',
+  caption:caption,
+  text:mode==='text'?text:'',
+  code:mode==='code'?code:'',
+  likes:0,
+  liked:false,
+  comments:[]
+ });
+
+ save();
+
+ document.getElementById('caption').value='';
+ document.getElementById('textInput').value='';
+ document.getElementById('codeInput').value='';
+
+ page('home');
+}
+
+/* POST DISPLAY */
+
+function makePost(p){
+
+ let content=p.type==='code'?`
+ <div class="codebox">
+  <div class="codehead">
+   <span class="lang">${safe(p.lang)}</span>
+   <button class="copy" onclick="copyCode(${p.id})">کپی کد</button>
+  </div>
+
+  <div class="codebody">
+   <pre>${safe(p.code)}</pre>
+  </div>
+
+  <button class="fullcode" onclick="fullCode(${p.id})">
+   نمایش کد کامل
+  </button>
+ </div>`:
+ `<p class="caption">${safe(p.text)}</p>`;
+
+ return `
+ <article class="card">
+
+  <div class="row">
+   <div class="avatar">${safe(p.user.charAt(0))}</div>
+
+   <div>
+    <div class="name">
+     ${safe(p.user)} ${verifiedMark(p.user)}
+    </div>
+    <div class="small">@${safe(p.user)} · عضو نِما</div>
+   </div>
+
+   <button class="more" onclick="removePost(${p.id})">⋮</button>
+  </div>
+
+  ${p.caption?`<p class="caption">${safe(p.caption)}</p>`:''}
+
+  ${content}
+
+  <div class="actions">
+   <button class="${p.liked?'liked':''}"
+   onclick="like(${p.id})">
+    ${p.liked?'♥':'♡'} ${p.likes}
+   </button>
+
+   <button onclick="comment(${p.id})">
+    دیدگاه ${p.comments.length}
+   </button>
+
+   <button onclick="bookmark(${p.id})">
+    ${saved.includes(p.id)?'★':'◇'}
+   </button>
+
+   <button onclick="share(${p.id})">اشتراک</button>
+  </div>
+
+  <div>
+   ${p.comments.map(c=>`
+    <div class="comment">
+     <b>${safe(c.user)}</b><br>
+     ${safe(c.text)}
+    </div>
+   `).join('')}
+  </div>
+
+ </article>`;
+}
+
+function render(){
+ let list=posts.slice().reverse();
+
+ if(currentFilter!=='همه'){
+  list=list.filter(p=>
+   currentFilter==='متن'
+   ?p.type==='text'
+   :p.lang===currentFilter
+  );
+ }
+
+ document.getElementById('feed').innerHTML=
+ list.length
+ ?list.map(makePost).join('')
+ :'<div class="empty">هنوز پستی منتشر نشده است.<br>اولین پست نِما را منتشر کن.</div>';
+}
+
+/* FILTERS */
+
+function filter(v,b){
+ currentFilter=v;
+
+ document.querySelectorAll('.filters button').forEach(x=>
+  x.classList.remove('active')
+ );
+
+ b.classList.add('active');
+ render();
+}
+
+/* LIKE */
+
+function like(id){
+ let p=posts.find(x=>x.id===id);
+ if(!p)return;
+
+ p.liked=!p.liked;
+ p.likes=Math.max(0,p.likes+(p.liked?1:-1));
+
+ save();
+ render();
+}
+
+/* COMMENTS */
+
+function comment(id){
+ let t=prompt('دیدگاه خود را بنویس:');
+ if(!t?.trim())return;
+
+ let p=posts.find(x=>x.id===id);
+ if(!p)return;
+
+ p.comments.push({user:user,text:t.trim()});
+
+ save();
+ render();
+}
+
+/* CODE */
+
+function copyCode(id){
+ let p=posts.find(x=>x.id===id);
+ if(!p)return;
+
+ if(navigator.clipboard){
+  navigator.clipboard.writeText(p.code)
+   .then(()=>alert('کد کپی شد'))
+   .catch(()=>prompt('کد را کپی کن:',p.code));
+ }else{
+  prompt('کد را کپی کن:',p.code);
+ }
+}
+
+function fullCode(id){
+ let p=posts.find(x=>x.id===id);
+ if(p)prompt('کد کامل:',p.code);
+}
+
+/* BOOKMARK */
+
+function bookmark(id){
+ if(saved.includes(id)){
+  saved=saved.filter(x=>x!==id);
+ }else{
+  saved.push(id);
+ }
+
+ save();
+ render();
+}
+
+function showSaved(){
+ let list=posts.filter(p=>saved.includes(p.id)).reverse();
+
+ document.getElementById('savedPosts').innerHTML=
+ list.length
+ ?list.map(makePost).join('')
+ :'<div class="empty">هنوز پستی ذخیره نکرده‌ای.</div>';
+}
+
+/* SEARCH */
+
+function search(){
+ let q=document.getElementById('query').value.toLowerCase();
+
+ let list=posts.filter(p=>
+  (p.text+' '+p.code+' '+p.caption+' '+p.lang+' '+p.user)
+  .toLowerCase().includes(q)
+ );
+
+ document.getElementById('results').innerHTML=
+ list.length
+ ?list.slice().reverse().map(makePost).join('')
+ :'<div class="empty">نتیجه‌ای پیدا نشد.</div>';
+}
+
+/* PROFILE */
+
+function profile(){
+ document.getElementById('username').innerHTML=
+ safe(user)+' '+verifiedMark(user);
+
+ document.getElementById('avatar').textContent=user.charAt(0);
+
+ let mine=posts.filter(p=>p.user===user);
+
+ document.getElementById('count').textContent=
+ mine.length+' پست منتشر شده';
+
+ document.getElementById('myPosts').innerHTML=
+ mine.length
+ ?mine.slice().reverse().map(makePost).join('')
+ :'<div class="empty">هنوز پستی نداری.</div>';
+}
+
+function editName(){
+ if(user===OFFICIAL_NAME){
+  return alert('نام حساب رسمی قابل تغییر نیست.');
+ }
+
+ let n=prompt('نام جدید:',user);
+ if(!n?.trim())return;
+
+ let old=user;
+ n=n.trim().slice(0,30);
+
+ if(users[n]&&n!==old){
+  return alert('این نام قبلاً استفاده شده است.');
+ }
+
+ user=n;
+
+ posts.forEach(p=>{
+  if(p.user===old)p.user=user;
+ });
+
+ if(users[old]){
+  users[user]=users[old];
+  delete users[old];
+ }
+
+ save();
+ profile();
+ render();
+}
+
+/* DELETE */
+
+function removePost(id){
+ let p=posts.find(x=>x.id===id);
+
+ if(!p||p.user!==user){
+  return alert('فقط پست‌های خودت را می‌توانی حذف کنی.');
+ }
+
+ if(confirm('این پست حذف شود؟')){
+  posts=posts.filter(x=>x.id!==id);
+  saved=saved.filter(x=>x!==id);
+
+  save();
+  render();
+  profile();
+ }
+}
+
+/* SHARE */
+
+function share(id){
+ let p=posts.find(x=>x.id===id);
+ if(!p)return;
+
+ let txt=(p.caption||'')+'\n'+(p.text||p.code||'');
+
+ if(navigator.share){
+  navigator.share({title:'نِما',text:txt}).catch(()=>{});
+ }else if(navigator.clipboard){
+  navigator.clipboard.writeText(txt)
+   .then(()=>alert('متن کپی شد'));
+ }
+}
+
+/* START */
+
+if(user){
+ document.getElementById('loginScreen').classList.add('hidden');
+ render();
+ profile();
+}
+</script>
+
+</body>
+</html>
